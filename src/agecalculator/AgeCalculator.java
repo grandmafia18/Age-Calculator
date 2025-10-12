@@ -1,20 +1,18 @@
 package agecalculator;
 
-import javax.swing.*;
+import javax.swing.*; 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
+import java.time.Period;  // Added for simplified age calculation
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 public class AgeCalculator extends JFrame {
 
-    /**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	private JTextField birthDateField;
+    private static final long serialVersionUID = 1L;
+    private JTextField birthDateField;
     private JLabel ageLabel;
 
     public AgeCalculator() {
@@ -53,11 +51,8 @@ public class AgeCalculator extends JFrame {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
                 LocalDate birthDate = LocalDate.parse(birthDateField.getText(), formatter);
                 LocalDate today = LocalDate.now();
-                int age = today.getYear() - birthDate.getYear();
-                if ((today.getMonthValue() < birthDate.getMonthValue()) ||
-                        (today.getMonthValue() == birthDate.getMonthValue() && today.getDayOfMonth() < birthDate.getDayOfMonth())) {
-                    age--;
-                }
+                // Adjusted: Use Period for simplified, robust age calculation
+                int age = Period.between(birthDate, today).getYears();
                 ageLabel.setText("Age: " + age);
             } catch (DateTimeParseException ex) {
                 JOptionPane.showMessageDialog(null, "Invalid date format. Use yyyy-MM-dd.");
